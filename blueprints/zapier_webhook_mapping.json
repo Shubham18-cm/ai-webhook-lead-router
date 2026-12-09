@@ -1,0 +1,78 @@
+{
+  "metadata": {
+    "version": 2
+  },
+  "zaps": [
+    {
+      "id": 1,
+      "title": "Boxsti | Signed lead intake",
+      "nodes": {
+        "1": {
+          "id": 1,
+          "paused": true,
+          "type_of": "read",
+          "params": {},
+          "meta": {
+            "parammap": {}
+          },
+          "triple_stores": {},
+          "parent_id": null,
+          "root_id": null,
+          "action": "hook_v2",
+          "selected_api": "WebHookCLIAPI@1.2.2",
+          "title": null,
+          "authentication_id": null
+        },
+        "2": {
+          "id": 2,
+          "paused": true,
+          "type_of": "write",
+          "params": {
+            "input": {
+              "lead_json": "{{1__lead_json}}",
+              "signing_secret": ""
+            },
+            "code": "import hashlib, hmac, json, time\nbody = json.dumps({**json.loads(input_data[\"lead_json\"]), \"source\": \"zapier\"}, ensure_ascii=False, separators=(\",\", \":\"))\nts = str(int(time.time()))\nsecret = input_data[\"signing_secret\"]\nif len(secret.encode()) < 32:\n    raise ValueError(\"Configure the signing secret before enabling this Zap\")\nframe = (\"v1\\n\" + ts + \"\\n\\n\" + body).encode()\nreturn {\"body\": body, \"ts\": ts, \"signature\": \"sha256=\" + hmac.new(secret.encode(), frame, hashlib.sha256).hexdigest()}"
+          },
+          "meta": {
+            "parammap": {}
+          },
+          "triple_stores": {},
+          "parent_id": 1,
+          "root_id": 1,
+          "action": "01929fad-d3f6-c57c-1b40-ef8691be1f86",
+          "selected_api": "CodeCLIAPI@1.0.1",
+          "title": null,
+          "authentication_id": null
+        },
+        "3": {
+          "id": 3,
+          "paused": true,
+          "type_of": "write",
+          "params": {
+            "method": "POST",
+            "url": "https://router.example.invalid/webhooks/leads",
+            "data": "{{2__body}}",
+            "headers": {
+              "Content-Type": "application/json",
+              "X-Webhook-Signature": "{{2__signature}}",
+              "X-Webhook-Timestamp": "{{2__ts}}"
+            },
+            "unflatten": "no",
+            "pass_through": false
+          },
+          "meta": {
+            "parammap": {}
+          },
+          "triple_stores": {},
+          "parent_id": 2,
+          "root_id": 1,
+          "action": "custom",
+          "selected_api": "WebHookCLIAPI@1.2.2",
+          "title": null,
+          "authentication_id": null
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "name": "Boxsti | Sign and route a lead",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": {
+        "hook": 0,
+        "maxResults": 1
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "util:SetVariable2",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "name": "ts",
+        "scope": "roundtrip",
+        "value": "{{formatDate(now; \"X\")}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 270,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "util:SetVariable2",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "name": "frame",
+        "scope": "roundtrip",
+        "value": "v1\n{{2.ts}}\n\n{{1.lead_json}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 540,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 4,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {},
+      "mapper": {
+        "method": "post",
+        "url": "https://router.example.invalid/webhooks/leads",
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{{1.lead_json}}",
+        "headers": [
+          {
+            "name": "X-Webhook-Timestamp",
+            "value": "{{2.ts}}"
+          },
+          {
+            "name": "X-Webhook-Signature",
+            "value": "sha256={{sha256(3.frame; \"hex\"; var.team.WEBHOOK_SECRET)}}"
+          }
+        ],
+        "parseResponse": true,
+        "followRedirect": false,
+        "handleErrors": true,
+        "timeout": 90
+      },
+      "metadata": {
+        "designer": {
+          "x": 810,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "confidential": true
+    },
+    "designer": {
+      "orphans": []
+    }
+  }
+}

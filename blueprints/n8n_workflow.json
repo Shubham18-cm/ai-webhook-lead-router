@@ -1,0 +1,128 @@
+{
+  "name": "Boxsti | Signed lead intake",
+  "active": false,
+  "nodes": [
+    {
+      "id": "17fe0000-0000-4000-8000-000000000001",
+      "name": "Lead from trusted workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    },
+    {
+      "id": "17fe0000-0000-4000-8000-000000000002",
+      "name": "Encode once",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const lead = {...$json, source: 'n8n'};\nconst body = JSON.stringify(lead);\nconst ts = String(Math.floor(Date.now()/1000));\nreturn {json:{body,ts,frame:`v1\\n${ts}\\n\\n${body}`}};"
+      }
+    },
+    {
+      "id": "17fe0000-0000-4000-8000-000000000003",
+      "name": "Sign body",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "position": [
+        780,
+        0
+      ],
+      "parameters": {
+        "action": "hmac",
+        "type": "SHA256",
+        "value": "={{ $json.frame }}",
+        "secret": "={{ $env.WEBHOOK_SECRET }}",
+        "dataPropertyName": "signature",
+        "encoding": "hex"
+      }
+    },
+    {
+      "id": "17fe0000-0000-4000-8000-000000000004",
+      "name": "Route lead",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1040,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://router.example.invalid/webhooks/leads",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Webhook-Timestamp",
+              "value": "={{ $json.ts }}"
+            },
+            {
+              "name": "X-Webhook-Signature",
+              "value": "={{ 'sha256=' + $json.signature }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.body }}",
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "timeout": 90000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Lead from trusted workflow": {
+      "main": [
+        [
+          {
+            "node": "Encode once",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Encode once": {
+      "main": [
+        [
+          {
+            "node": "Sign body",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sign body": {
+      "main": [
+        [
+          {
+            "node": "Route lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

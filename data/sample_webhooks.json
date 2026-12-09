@@ -1,0 +1,102 @@
+[
+  {
+    "source": "web_form",
+    "email": "lead1@example.com",
+    "first_name": "Maya",
+    "last_name": "Rao",
+    "company": "Northline Logistics",
+    "employees": 1800,
+    "message": "We have budget for a CRM pilot across six warehouses.",
+    "submitted_at": "2026-12-09T09:10:00Z"
+  },
+  {
+    "source": "make_com",
+    "email": "lead2@example.com",
+    "first_name": "Elena",
+    "last_name": "Cruz",
+    "company": "Aster Industrial",
+    "employees": 850,
+    "message": "Procurement is reviewing a demo for our regional sales team.",
+    "submitted_at": "2026-12-09T09:11:00Z"
+  },
+  {
+    "source": "zapier",
+    "email": "lead3@example.com",
+    "first_name": "Theo",
+    "last_name": "Price",
+    "company": "Birch Fleet",
+    "employees": 120,
+    "message": "Please quote an integration for our field sales pipeline.",
+    "submitted_at": "2026-12-09T09:12:00Z"
+  },
+  {
+    "source": "n8n",
+    "email": "lead4@example.com",
+    "first_name": "Jin",
+    "last_name": "Park",
+    "company": "Harbor Foods",
+    "employees": 85,
+    "message": "We want a demo before the quarterly operations review.",
+    "submitted_at": "2026-12-09T09:13:00Z"
+  },
+  {
+    "source": "web_form",
+    "email": "lead5@example.com",
+    "first_name": "Ava",
+    "last_name": "Reed",
+    "company": "Signal Studio",
+    "employees": 8,
+    "message": "I am researching how inbound qualification works.",
+    "submitted_at": "2026-12-09T09:14:00Z"
+  },
+  {
+    "source": "make_com",
+    "email": "lead6@example.com",
+    "first_name": "Omar",
+    "last_name": "Khan",
+    "company": "Cedar Components",
+    "employees": 620,
+    "message": "We are collecting information about lead routing.",
+    "submitted_at": "2026-12-09T09:15:00Z"
+  },
+  {
+    "source": "zapier",
+    "email": "lead7@example.com",
+    "first_name": "Leon",
+    "last_name": "Bell",
+    "company": "Link Market",
+    "employees": 4,
+    "message": "Would you like to buy followers and backlinks?",
+    "submitted_at": "2026-12-09T09:16:00Z"
+  },
+  {
+    "source": "n8n",
+    "email": "lead8@example.com",
+    "first_name": "Léa",
+    "last_name": "Martin",
+    "company": "Grove Retail",
+    "employees": 35,
+    "message": "Please share a pilot outline for customer operations.",
+    "submitted_at": "2026-12-09T09:17:00Z"
+  },
+  {
+    "source": "web_form",
+    "email": "lead1@example.com",
+    "first_name": "Maya",
+    "last_name": "Rao",
+    "company": "Northline Logistics",
+    "employees": 1800,
+    "message": "We have budget for a CRM pilot across six warehouses.",
+    "submitted_at": "2026-12-09T09:10:00Z"
+  },
+  {
+    "source": "zapier",
+    "email": "lead3@example.com",
+    "first_name": "Theo",
+    "last_name": "Price",
+    "company": "Birch Fleet",
+    "employees": 120,
+    "message": "Please quote an integration for our field sales pipeline.",
+    "submitted_at": "2026-12-09T09:12:00Z"
+  }
+]
