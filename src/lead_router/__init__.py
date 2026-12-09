@@ -1,1 +1,1 @@
-"""Boxsti lead routing service."""
+"""Signed webhook lead routing service."""
