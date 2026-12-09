@@ -5,7 +5,9 @@
 ![Tests](https://img.shields.io/badge/tests-pytest-0A78AD)
 ![License](https://img.shields.io/badge/license-MIT-197547)
 
-Boxsti's lead intake service accepts a signed B2B inquiry, qualifies it, upserts a Salesforce Lead and alerts sales in Slack when a prospect qualifies as hot or warm. Every accepted delivery has a durable receipt. A repeated delivery returns the original qualification, CRM ID and alert outcome. Reply suggestions are drafts for a sales representative to review.
+A personal project by **Shubham Sonawale**.
+
+The lead intake service accepts a signed B2B inquiry, qualifies it, upserts a Salesforce Lead and alerts sales in Slack when a prospect qualifies as hot or warm. Every accepted delivery has a durable receipt. A repeated delivery returns the original qualification, CRM ID and alert outcome. Reply suggestions are drafts for a sales representative to review.
 
 ## Four-command demo
 
